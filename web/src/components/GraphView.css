@@ -1,0 +1,552 @@
+.schematic {
+  --wire: #fa541c;
+  --fine: #dadcdf;
+  --charcoal: var(--ink, #191a1b);
+  --subtle: var(--dim, #666a6d);
+  --graph-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  --gap: clamp(16px, 2vw, 28px);
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  container: schematic / size;
+  color: var(--charcoal);
+  font:
+    500 13px/1.3 'Inter Variable',
+    'Inter',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.018em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.schematic * {
+  box-sizing: border-box;
+}
+.schematic button {
+  appearance: none;
+  border: none;
+  border-radius: 5px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    box-shadow 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.schematic button:focus-visible {
+  outline: 2px solid var(--wire);
+  outline-offset: 3px;
+}
+.schematic button:disabled {
+  cursor: default;
+  opacity: 0.34;
+}
+.schematic .schematic-part:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+.schematic button svg {
+  stroke-width: 1.7;
+}
+
+.schematic-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.schematic-canvas:active {
+  cursor: grabbing;
+}
+.schematic-map {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+}
+.schematic-map.smooth {
+  transition: transform 0.32s cubic-bezier(0.22, 0.7, 0.24, 1);
+}
+.schematic-wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.schematic-wire {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke 0.18s;
+}
+.schematic-tip {
+  fill: currentColor;
+}
+.schematic :is(.schematic-wire, .schematic-tip).active {
+  color: var(--wire);
+  stroke-width: 2;
+}
+.schematic :is(.schematic-wire, .schematic-tip).other {
+  color: #a1a6aa;
+}
+.schematic :is(.schematic-wire, .schematic-tip).highlight {
+  color: #585a57;
+}
+.schematic-wire.blocked {
+  stroke-dasharray: 4 5;
+}
+
+.schematic-node {
+  position: absolute;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px #cdd0d4,
+    0 2px 3px #22251a05;
+  transition:
+    box-shadow 0.2s,
+    background-color 0.2s;
+  animation: schematic-in 0.28s cubic-bezier(0.18, 0.62, 0.32, 1) both;
+}
+@keyframes schematic-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.schematic-node[data-active='true'] {
+  box-shadow:
+    inset 0 0 0 1px #efb39d,
+    0 3px 8px #5a29140a;
+}
+.schematic-node:is([data-next='true'], [data-target='true']) {
+  box-shadow:
+    inset 0 0 0 1.6px var(--wire),
+    0 3px 10px #c55a1e12;
+}
+.schematic-node[data-target='true'] {
+  background: #fff5ef;
+}
+.schematic-node[data-locked='true'] {
+  background: #efefed;
+}
+.schematic-node[data-done='true'] {
+  background: #fafaf8;
+}
+.schematic-node[data-done='true'] :is(img, .schematic-name) {
+  opacity: 0.58;
+}
+.schematic-node[data-active='false'] img {
+  opacity: 0.78;
+}
+.schematic-node:hover img {
+  opacity: 1;
+}
+.schematic-node:focus-within {
+  z-index: 1;
+}
+
+.schematic .schematic-part {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: 26% 1fr;
+  grid-template-rows: 46% 54%;
+  gap: 0 4%;
+  align-items: center;
+  text-align: left;
+  border-radius: inherit;
+  padding: 0 8px 0 10px;
+}
+.schematic-part :is(img, .schematic-placeholder) {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 90%;
+  min-height: 0;
+  object-fit: contain;
+  color: #93958f;
+  transition:
+    opacity 0.18s,
+    transform 0.25s;
+}
+.schematic-part > * {
+  pointer-events: none;
+}
+.schematic-meta {
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 10.5px/1.3 var(--graph-mono);
+  color: var(--subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+.schematic-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #777b74;
+}
+.schematic-meta span::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+.schematic-node[data-target='true'] .schematic-meta span {
+  color: #c43d0a;
+}
+.schematic-name {
+  align-self: start;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 590;
+  letter-spacing: -0.027em;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.schematic .schematic-lock,
+.schematic-target {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  color: #989b95;
+}
+.schematic .schematic-lock[aria-pressed='true'] {
+  background: var(--charcoal);
+  color: white;
+  top: 7px;
+  right: 7px;
+  width: 26px;
+  height: 26px;
+}
+.schematic-target {
+  color: var(--wire);
+  pointer-events: none;
+}
+.schematic-step {
+  position: absolute;
+  top: -7px;
+  left: -8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 21px;
+  border-radius: 5px;
+  background: var(--wire);
+  color: white;
+  font: 500 11px/1 var(--graph-mono);
+  letter-spacing: -0.04em;
+  pointer-events: none;
+}
+.schematic-node[data-done='true'] .schematic-step {
+  background: var(--charcoal);
+}
+.schematic-map.portrait .schematic-part {
+  grid-template-columns: 1fr;
+  grid-template-rows: 27px 1fr 29px;
+  text-align: center;
+  padding: 5px 6px;
+}
+.schematic-map.portrait .schematic-meta {
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+}
+.schematic-map.portrait :is(img, .schematic-placeholder) {
+  grid-row: 2;
+  height: 100%;
+}
+.schematic-map.portrait .schematic-name {
+  align-self: center;
+}
+
+.schematic-header,
+.schematic-footer {
+  position: absolute;
+  left: var(--gap);
+  right: var(--gap);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.schematic-header {
+  top: var(--gap);
+}
+.schematic-footer {
+  bottom: var(--gap);
+}
+.schematic-key,
+.schematic-key span {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--subtle);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.schematic-key span {
+  gap: 6px;
+}
+.schematic-key svg {
+  color: #999e98;
+}
+.schematic-key span:first-child svg {
+  color: var(--wire);
+}
+
+.schematic-switch,
+.schematic-zoom,
+.schematic .schematic-inspect {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  background: #fffffffa;
+  border: 1px solid var(--fine);
+  border-radius: 9px;
+  box-shadow: 0 2px 3px #20231807;
+  pointer-events: auto;
+}
+.schematic-switch button,
+.schematic-zoom button,
+.schematic .schematic-inspect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 30px;
+  color: var(--subtle);
+  font-weight: 520;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.schematic .schematic-inspect {
+  height: 38px;
+  padding-inline: 14px;
+  color: var(--charcoal);
+}
+.schematic-switch button[aria-pressed='true'] {
+  background: #eef0f2;
+  color: var(--charcoal);
+}
+.schematic-zoom button {
+  width: 32px;
+  padding: 0;
+  color: var(--charcoal);
+}
+.schematic-zoom .schematic-ratio {
+  width: 48px;
+  font: 500 11px/1 var(--graph-mono);
+}
+.schematic-zoom button:last-child {
+  margin-left: 9px;
+  position: relative;
+}
+.schematic-zoom button:last-child::before {
+  position: absolute;
+  content: '';
+  left: -5px;
+  top: 5px;
+  bottom: 5px;
+  width: 1px;
+  background: var(--fine);
+}
+
+@media (hover: hover) {
+  .schematic-node:hover {
+    box-shadow:
+      inset 0 0 0 1.5px var(--wire),
+      0 4px 14px #24251a11;
+  }
+  .schematic-part:hover img {
+    transform: scale(1.065);
+  }
+  .schematic .schematic-lock:hover {
+    color: var(--charcoal);
+    background: #ededea;
+  }
+  .schematic .schematic-lock[aria-pressed='true']:hover {
+    color: white;
+    background: #494a48;
+  }
+  .schematic-switch button:not([aria-pressed='true']):hover,
+  .schematic-zoom button:enabled:hover,
+  .schematic .schematic-inspect:hover {
+    background: #f5f5f2;
+    color: var(--charcoal);
+  }
+}
+
+@container schematic (width < 560px) or (height < 440px) {
+  .schematic-header,
+  .schematic-footer {
+    --gap: 12px;
+    gap: 6px;
+  }
+  .schematic-key {
+    flex-direction: column;
+    align-items: start;
+    gap: 1px;
+  }
+  .schematic-key span {
+    font-size: 11px;
+  }
+  .schematic-key svg {
+    width: 16px;
+    height: 16px;
+  }
+  .schematic-switch button {
+    padding: 0 10px;
+  }
+  .schematic .schematic-inspect {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .schematic-name {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .schematic-meta {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .schematic-meta span {
+    gap: 6px;
+  }
+  .schematic .schematic-lock,
+  .schematic-target {
+    top: 0;
+    right: 1px;
+  }
+  .schematic .schematic-lock[aria-pressed='true'] {
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@container schematic (width < 345px) {
+  .schematic .schematic-inspect {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+  .schematic-zoom button {
+    width: 29px;
+  }
+  .schematic-zoom .schematic-ratio {
+    width: 37px;
+  }
+}
+
+.schematic-map.dense .schematic-part {
+  grid-template-columns: 37px 1fr;
+  grid-template-rows: 45% 55%;
+  padding: 0 5px 0 6px;
+  column-gap: 6px;
+}
+.schematic-map.dense .schematic-name {
+  font-size: 12.5px;
+  margin-top: 1px;
+}
+.schematic-map.dense .schematic-meta {
+  gap: 6px;
+  font-size: 9.5px;
+}
+.schematic-map.dense .schematic-meta span {
+  gap: 5px;
+}
+.schematic-map.dense .schematic-node {
+  border-radius: 7px;
+}
+.schematic-map.dense :is(.schematic-lock, .schematic-target) {
+  height: 24px;
+  width: 28px;
+  top: 0;
+  right: 0;
+}
+.schematic-map.dense .schematic-lock[aria-pressed='true'] {
+  width: 21px;
+  height: 20px;
+  top: 3px;
+  right: 3px;
+}
+.schematic-map.dense :is(.schematic-lock, .schematic-target) svg {
+  width: 13px;
+  height: 13px;
+}
+.schematic-map.dense .schematic-step {
+  width: 20px;
+  height: 17px;
+  font-size: 10px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schematic *,
+  .schematic .schematic-map.smooth {
+    transition: none;
+    animation: none;
+  }
+}
+
+.schematic-node {
+  transition:
+    box-shadow 0.2s,
+    background-color 0.2s,
+    filter 0.2s;
+}
+.schematic-node[data-traced='false'] {
+  filter: grayscale(0.6) opacity(0.54);
+}
+.schematic-node[data-traced='true'] {
+  box-shadow:
+    inset 0 0 0 1.5px var(--wire),
+    0 3px 12px #a53d1610;
+}
+.schematic-node[data-traced='true'][data-locked='true'] {
+  background: #fff1e9;
+}
+.schematic-wire[data-traced='false'] {
+  opacity: 0.28;
+}
+.schematic-wire[data-traced='true'] {
+  stroke-dasharray: 6 5;
+  stroke-width: 2.2;
+  animation: trace-path 0.72s linear infinite;
+}
+@keyframes trace-path {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .schematic-wire[data-traced='true'] {
+    animation: none;
+  }
+  .schematic-node {
+    transition: none;
+  }
+}

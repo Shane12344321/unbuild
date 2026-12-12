@@ -1,0 +1,52 @@
+name: Verify & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Dependencies
+        working-directory: web
+        run: npm ci
+      - name: Run Native Store Check
+        working-directory: web
+        run: npm run build:db
+      - name: Verify graph parity, WASM plans and agent tools
+        working-directory: web
+        run: npm test
+      - name: Check one-hop baseline
+        working-directory: web
+        run: npm run benchmark
+      - name: Build Production Bundle
+        working-directory: web
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

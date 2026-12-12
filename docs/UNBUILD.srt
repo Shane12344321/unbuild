@@ -1,0 +1,111 @@
+1
+00:00:00,600 --> 00:00:04,680
+Could this little hand grip stop you from replacing the image sensor?
+
+2
+00:00:04,680 --> 00:00:08,120
+This is Unbuild. Pick any of these 24 parts,
+
+3
+00:00:08,120 --> 00:00:10,910
+and it finds the shortest way to reach it.
+
+4
+00:00:10,910 --> 00:00:14,650
+Here’s our sensor, buried just behind the shutter.
+
+5
+00:00:14,650 --> 00:00:18,900
+Relate, by Neo4j, turns the camera into a graph.
+
+6
+00:00:18,900 --> 00:00:21,610
+Each arrow shows what blocks what.
+
+7
+00:00:21,610 --> 00:00:24,100
+Coming in through the lens takes ten steps.
+
+8
+00:00:24,100 --> 00:00:26,550
+From the back, just four.
+
+9
+00:00:26,550 --> 00:00:31,810
+Display, rear plate, processor board, and there’s the sensor.
+
+10
+00:00:31,810 --> 00:00:34,470
+But do we really need to remove that board?
+
+11
+00:00:34,470 --> 00:00:35,540
+Let’s skip it.
+
+12
+00:00:35,540 --> 00:00:39,010
+Relate checks each move and catches the mistake at step three.
+
+13
+00:00:39,010 --> 00:00:41,600
+The board’s still in the way.
+
+14
+00:00:41,600 --> 00:00:45,060
+Now imagine the rear plate is stuck. Let’s lock it.
+
+15
+00:00:45,060 --> 00:00:48,530
+Unbuild finds a new route through the front.
+
+16
+00:00:48,530 --> 00:00:52,630
+Remember that grip? Lock it too, and both routes disappear.
+
+17
+00:00:52,630 --> 00:00:54,580
+The grip holds the front plate.
+
+18
+00:00:54,580 --> 00:00:56,410
+The plate traps the shutter.
+
+19
+00:00:56,410 --> 00:00:58,700
+And the shutter blocks the sensor.
+
+20
+00:00:58,700 --> 00:01:02,620
+Free just the grip, and we’re back in business.
+
+21
+00:01:02,620 --> 00:01:05,810
+Off comes the lens.
+
+22
+00:01:05,810 --> 00:01:09,260
+Once the grip and the plate are clear, the shutter slides out.
+
+23
+00:01:09,260 --> 00:01:11,840
+There’s our sensor.
+
+24
+00:01:11,840 --> 00:01:16,330
+Unbuild draws a service guide from those exact moves.
+
+25
+00:01:16,330 --> 00:01:20,260
+Reverse it for reassembly, or save a copy offline.
+
+26
+00:01:20,260 --> 00:01:23,480
+All ten parts go back in.
+
+27
+00:01:23,480 --> 00:01:27,210
+And that rear plate? We never touched it.
+
+28
+00:01:27,210 --> 00:01:30,740
+Try it yourself. Even the graph runs right in your browser.

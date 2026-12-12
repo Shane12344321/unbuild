@@ -1,0 +1,116 @@
+.experiment {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 10px 18px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.experiment label {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.experiment select {
+  width: 100%;
+  appearance: none;
+  padding: 7px 28px 7px 11px;
+  border: 1px solid #d6dadd;
+  border-radius: 7px;
+  background: white;
+  cursor: pointer;
+  font-weight: 560;
+}
+
+.experiment select:hover {
+  border-color: #aeb3b7;
+}
+.experiment select:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.experiment label svg {
+  position: absolute;
+  right: 9px;
+  pointer-events: none;
+}
+.experiment button {
+  grid-column: 3;
+  padding: 6px 0;
+  color: var(--dim);
+}
+.experiment button:hover {
+  color: var(--ink);
+}
+.experiment [role='status'] {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.35;
+  color: #227057;
+  font-weight: 540;
+}
+
+.experiment[data-failed='true'] {
+  background: #fff7f3;
+}
+.experiment[data-failed='true'] [role='status'],
+.verification-failure {
+  color: #a3370e;
+}
+.verification-failure {
+  background: #ffede5;
+  box-shadow: inset 3px 0 var(--orange);
+  scroll-margin-top: 40px;
+}
+
+@media (max-width: 850px) {
+  .experiment {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 9px 14px;
+  }
+  .experiment button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .experiment [role='status'] {
+    grid-column: 1 / -1;
+  }
+  .experiment label {
+    max-width: 245px;
+  }
+}
+
+@media (max-height: 660px) {
+  .query-modal .query-detail {
+    overflow-y: auto;
+  }
+  .query-modal .inspect-head,
+  .query-modal .query-title {
+    padding-block: 6px;
+  }
+  .query-modal .inspect-note {
+    display: none;
+  }
+  .query-modal .query-detail .query {
+    min-height: 64px;
+  }
+}
+
+@media (max-width: 680px) {
+  .query-modal .table-wrap td,
+  .query-modal .table-wrap th {
+    padding: 8px 5px;
+  }
+  .query-modal .table-wrap table {
+    font-size: 11px;
+  }
+  .query-modal .table-wrap td:last-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 72px;
+  }
+}

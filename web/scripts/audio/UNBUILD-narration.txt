@@ -1,0 +1,18 @@
+Could this little hand grip stop you from replacing the image sensor?
+This is Unbuild. Pick any of these twenty-four parts, and it finds the shortest way to reach it.
+Here's our sensor, buried just behind the shutter.
+Relate, by Neo four jay, turns the camera into a graph. Each arrow shows what blocks what.
+Coming in through the lens takes ten steps. From the back, just four.
+Display, rear plate, processor board, and there's the sensor.
+But do we really need to remove that board?
+Let's skip it. Relate checks each move and catches the mistake at step three. The board's still in the way.
+Now imagine the rear plate is stuck. Let's lock it.
+Unbuild finds a new route through the front.
+Remember that grip? Lock it too, and both routes disappear.
+The grip holds the front plate. The plate traps the shutter. And the shutter blocks the sensor.
+Free just the grip, and we're back in business.
+Off comes the lens. Once the grip and the plate are clear, the shutter slides out. There's our sensor.
+Unbuild draws a service guide from those exact moves.
+Reverse it for reassembly, or save a copy offline.
+All ten parts go back in. And that rear plate? We never touched it.
+Try it yourself. Even the graph runs right in your browser.
