@@ -51,10 +51,7 @@ const other = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
 export function App() {
   const [initial] = useState(readLink);
   const [chapter, guide] = useState<number | null>(() =>
-    location.hash === '#walkthrough' ||
-    (!location.hash && (import.meta.env.UNBUILD_PORTABLE || location.protocol === 'file:'))
-      ? 0
-      : null
+    location.hash === '#walkthrough' || !location.hash ? 0 : null
   );
   const touring = chapter !== null;
   const [experiment, setExperiment] = useState(false);
